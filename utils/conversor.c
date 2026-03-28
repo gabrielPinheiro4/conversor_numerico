@@ -1,19 +1,34 @@
 #include <stdio.h>
+#include <math.h>
 
 
-int converter_para_decimal(int numero, int tamanho, int base) {
+void converter_para_decimal(int numero, int tamanho, int base) {
 
     if (base == 2) {
 
         char numeroString[tamanho];
 
-        sprintf(numeroString, "%d", numero);
-    }
+        int expoente = tamanho - 1;
 
+        int resultado = 0;
+
+        sprintf(numeroString, "%d", numero);
+
+        for (int i = 0; i < tamanho; i++) {
+
+            if (numeroString[i] == '1') {
+                resultado += pow(2, expoente);
+            }
+
+            expoente--;
+        }
+
+        printf("\nResultado: %d\n", resultado);
+    }
 }
 
 
-int converter_para_binario(int numero, int tamanho, int base) {
+void converter_para_binario(int numero, int tamanho, int base) {
 
     if (base == 10) {
 
@@ -35,16 +50,16 @@ int converter_para_binario(int numero, int tamanho, int base) {
 
         indexResultado++;
 
+        printf("\nResultado: ");
+
         while (indexResultado < 20) {
             printf("%d", resultadoTemp[indexResultado]);
 
             indexResultado++;
         }
 
+        printf("\n");
     }
-
-    return 0;
-
 }
 
 
@@ -59,8 +74,9 @@ int conversor(
         converter_para_binario(numero, len_numero, base);
     }
 
-    
+    if (converter_para == 10) {
+        converter_para_decimal(numero, len_numero, base);
+    }
 
-    // return converter_decimal(numero) ? base == 10 : converter_binario(numero);
     return 0;
 }
